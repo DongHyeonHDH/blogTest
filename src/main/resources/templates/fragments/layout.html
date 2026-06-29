@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header" class="site-header">
+    <a class="brand" th:href="@{/posts}" aria-label="BlogTest 홈">
+        <span class="brand-mark">B</span>
+        <span>BlogTest</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+        <a th:href="@{/posts}">Posts</a>
+        <a th:href="@{/posts/new}">Write</a>
+    </nav>
+    <div class="auth-actions">
+        <span class="user-badge" data-user-nickname hidden></span>
+        <a class="ghost-button" data-guest-link th:href="@{/login}">로그인</a>
+        <a class="primary-button" data-guest-link th:href="@{/register}">회원가입</a>
+        <button class="ghost-button" data-logout-button type="button" hidden>로그아웃</button>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <span>BlogTest</span>
+    <span>Users · Posts · Comments</span>
+</footer>
+</body>
+</html>

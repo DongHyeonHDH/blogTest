@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">BlogTest</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-copy">
+                <p class="eyebrow">User · Post · Comment</p>
+                <h1>생각을 쓰고, 댓글로 이어가는 블로그</h1>
+                <p>남색과 흰색의 차분한 화면 위에서 게시글을 읽고 사용자 흐름을 확인할 수 있습니다.</p>
+            </div>
+            <div class="hero-panel" aria-label="블로그 요약">
+                <span>오늘의 글</span>
+                <strong th:text="${#lists.size(posts)}">3</strong>
+                <small>개의 포스트</small>
+            </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="post-list-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Latest</p>
+                    <h2 id="post-list-title">포스트</h2>
+                </div>
+                <a class="text-link" th:href="@{/posts/new}">글쓰기</a>
+            </div>
+
+            <p class="empty-state" th:if="${#lists.isEmpty(posts)}">아직 작성된 포스트가 없습니다.</p>
+
+            <div class="post-grid" th:unless="${#lists.isEmpty(posts)}">
+                <article class="post-card" th:each="post : ${posts}">
+                    <div class="card-meta">
+                        <span>Post</span>
+                    </div>
+                    <h3>
+                        <a th:href="@{/posts/{postId}(postId=${post.id()})}" th:text="${post.title()}">포스트 제목</a>
+                    </h3>
+                    <p th:text="${post.content()}">포스트 요약</p>
+                    <div class="card-footer">
+                        <a class="text-link" th:href="@{/posts/{postId}(postId=${post.id()})}">읽기</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

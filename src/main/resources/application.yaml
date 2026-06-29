@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: blogTest
+  config:
+    import: optional:file:.env.development[.properties]
+  datasource:
+    url: ${dbUrl}
+    username: ${dbUserName}
+    password: ${dbPassWord}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+
+custom:
+  baseUrl: ${baseUrl:http://localhost:8080}
+  jwt:
+    payload:
+      issuer: ${jwtIssuer:blogTest}
+      subject-access-token: ${jwtAccessSubject:ACCESS_TOKEN}
+      subject-refresh-token: ${jwtRefreshSubject:REFRESH_TOKEN}
+      audience: ${jwtAudience:blogTest_USER}
+    secrets:
+      app-key: ${base64UuidKey:cmVzdC1xdWVzdC1qd3Qtc2VjcmV0LWtleS1tdXN0LWJlLWxvbmc=}
+      vanilla-key: ${vanillaKey:blogTest}
+    validations:
+      access: ${accessTokenTime:900}
+      refresh: ${refreshTokenTime:1209600}
